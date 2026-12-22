@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- This is the MEDIA page, with the videos. -->
+<head>
+  <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>  <!-- turns on the smooth change between pages -->
+  <script src="switch.js"></script>  <!-- keeps the change between pages smooth -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media | Alvin Liao</title>
+  <meta name="description" content="Watch bassist and composer Alvin Liao play. His original album is coming soon.">
+  <meta name="theme-color" content="#223f31">
+  <link rel="canonical" href="https://alvinliaomusic.com/media.html">
+  <!-- What shows when someone texts or posts the link -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alvinliaomusic.com/media.html">
+  <meta property="og:title" content="Media | Alvin Liao">
+  <meta property="og:description" content="Watch bassist and composer Alvin Liao play. His original album is coming soon.">
+  <meta property="og:image" content="https://alvinliaomusic.com/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400..600&family=Outfit:wght@400..600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="inner">
+
+  <header class="hero short">
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="media.html" aria-current="page">Media</a>
+      <a href="dates.html">Dates</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <img class="photo" decoding="sync" src="images/alvin.jpg" width="2000" height="1333" alt="Alvin Liao with an upright bass on a dim bandstand, looking off to one side">
+    <div class="shade"></div>
+    <div class="title">
+      <a class="name" href="index.html">Alvin Liao</a>
+      <p>Bassist, composer and bandleader in New York City</p>
+    </div>
+  </header>
+
+  <div class="page">
+  <main>
+    <h1>Media</h1>
+    <div class="content">
+
+    <h2 class="album">Original album coming soon!</h2>
+
+    <!-- To swap a video, change its title and its YouTube code (the part after "watch?v=").
+         The code goes in two places: the link and the picture. The "tall" ones are YouTube Shorts. -->
+    <ul class="videos">
+      <li>
+        <a class="video" href="https://www.youtube.com/watch?v=wkyYRrsQyIg" aria-label="Play video: Naima">
+          <img src="https://i.ytimg.com/vi/wkyYRrsQyIg/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 20v24l19-12z"/></svg>
+        </a>
+        <h2>Naima</h2>
+      </li>
+      <li>
+        <a class="video" href="https://www.youtube.com/watch?v=NAoZYKYaqj8" aria-label="Play video: I’ve Never Been in Love Before">
+          <img src="https://i.ytimg.com/vi/NAoZYKYaqj8/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 20v24l19-12z"/></svg>
+        </a>
+        <h2>I’ve Never Been in Love Before</h2>
+      </li>
+      <li class="tall">
+        <a class="video" href="https://www.youtube.com/watch?v=ga1psHFbfec" aria-label="Play video: A Weaver of Dreams">
+          <img src="https://i.ytimg.com/vi/ga1psHFbfec/oar2.jpg" width="1080" height="1920" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 20v24l19-12z"/></svg>
+        </a>
+        <h2>A Weaver of Dreams</h2>
+      </li>
+      <li class="tall">
+        <a class="video" href="https://www.youtube.com/watch?v=FhFVouZDfUA" aria-label="Play video: I’ll Be Seeing You">
+          <img src="https://i.ytimg.com/vi/FhFVouZDfUA/oar2.jpg" width="1080" height="1920" alt="" loading="lazy">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 20v24l19-12z"/></svg>
+        </a>
+        <h2>I’ll Be Seeing You</h2>
+      </li>
+    </ul>
+
+    <p class="more"><a href="https://www.youtube.com/@alvinliaomusic">More on YouTube</a></p>
+    </div>
+  </main>
+
+  <footer class="texture"><small>© 2026 Alvin Liao</small> <small>Photo: TCL Photography</small></footer>
+  </div>
+  <script src="video.js"></script>
+</body>
+</html>

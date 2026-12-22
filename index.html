@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  This is the HOME page: just the photo, the name and the menu.
+  The other pages are about.html, dates.html and contact.html. How they all look is in style.css.
+  Notes like this one, between the arrow marks, are never shown to visitors.
+  Search for "PLACEHOLDER" to find everything that still needs real content.
+-->
+<head>
+  <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>  <!-- turns on the smooth change between pages -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The title shows in the browser tab and in Google results -->
+  <title>Alvin Liao | Bassist and composer</title>
+  <meta name="description" content="Alvin Liao is a bassist, composer and bandleader based in New York City.">
+  <meta name="theme-color" content="#223f31">
+  <link rel="canonical" href="https://alvinliaomusic.com/">
+  <!-- What shows when someone texts or posts the link -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alvinliaomusic.com/">
+  <meta property="og:title" content="Alvin Liao | Bassist and composer">
+  <meta property="og:description" content="Alvin Liao is a bassist, composer and bandleader based in New York City.">
+  <meta property="og:image" content="https://alvinliaomusic.com/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400..600&family=Outfit:wght@400..600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+
+  <!-- ========== TOP OF THE PAGE ========== -->
+  <header class="hero">
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="media.html">Media</a>
+      <a href="dates.html">Dates</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <img class="photo" src="images/alvin.jpg" width="2000" height="1333" alt="Alvin Liao with an upright bass on a dim bandstand, looking off to one side">
+    <div class="shade"></div>
+    <div class="title">
+      <h1>Alvin Liao</h1>
+      <p>Bassist, composer and bandleader in New York City</p>
+    </div>
+    <a class="enter" href="about.html" aria-label="Enter the site"></a>   <!-- covers the whole page, so a click anywhere goes to About -->
+  </header>
+
+  <script src="scroll.js"></script>
+</body>
+</html>

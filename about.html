@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- This is the ABOUT page, with the bio. -->
+<head>
+  <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>  <!-- turns on the smooth change between pages -->
+  <script src="switch.js"></script>  <!-- keeps the change between pages smooth -->
+  <script>  // when someone scrolls here from Home, the leftover scroll is ignored so the page starts at the top
+    try {
+      if (sessionStorage.scrolledIn) {
+        delete sessionStorage.scrolledIn;
+        const start = performance.now();
+        let last = start;
+        const hold = (e) => {
+          const t = performance.now();
+          if (t - start > 1500 || (t - start > 700 && t - last > 120)) return removeEventListener("wheel", hold);
+          last = t;
+          e.preventDefault();
+        };
+        addEventListener("wheel", hold, { passive: false });
+      }
+    } catch {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Alvin Liao</title>
+  <meta name="description" content="Born in Kaohsiung, Taiwan, and raised in Taipei, Alvin Liao is an upright and electric bassist and composer based in Brooklyn, New York.">
+  <meta name="theme-color" content="#223f31">
+  <link rel="canonical" href="https://alvinliaomusic.com/about.html">
+  <!-- What shows when someone texts or posts the link -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alvinliaomusic.com/about.html">
+  <meta property="og:title" content="About | Alvin Liao">
+  <meta property="og:description" content="Born in Kaohsiung, Taiwan, and raised in Taipei, Alvin Liao is an upright and electric bassist and composer based in Brooklyn, New York.">
+  <meta property="og:image" content="https://alvinliaomusic.com/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400..600&family=Outfit:wght@400..600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="inner">
+
+  <header class="hero short">
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="media.html">Media</a>
+      <a href="dates.html">Dates</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <img class="photo" decoding="sync" src="images/alvin.jpg" width="2000" height="1333" alt="Alvin Liao with an upright bass on a dim bandstand, looking off to one side">
+    <div class="shade"></div>
+    <div class="title">
+      <a class="name" href="index.html">Alvin Liao</a>
+      <p>Bassist, composer and bandleader in New York City</p>
+    </div>
+  </header>
+
+  <div class="page">
+  <main>
+    <h1>About</h1>
+    <div class="bio">
+      <p>Born in Kaohsiung, Taiwan, and raised in Taipei, Alvin Liao is an upright and electric bassist and composer based in Brooklyn, New York.</p>
+      <p>An active performer in jazz, musical theater and pop, Liao has appeared at Blue Note New York, Five Spot Jazz, Cafe Ornithology and NuBlu, and has shared the stage with Billy Drummond, Jeb Patton and Anwar Marshall. He is a recurring member of the Tim Lin Quartet, with whom he toured Taiwan in summer 2026. His festival appearances include the Taipei Jazz Festival and <span style="white-space: nowrap">C-LAB</span> Sound Festival, and his theater credits include Off-Broadway productions of <cite>Pippin</cite> and <cite>Sunday in the Park with George</cite>.</p>
+      <p>Liao is also active in the studio, with more than 30 recording sessions in the past two years spanning jazz, pop, fusion and film scoring. As an arranger, he contributed to the strings on Enno Cheng’s “Golden,” which won Best Alternative Pop Song at the 2023 Golden Indie Music Awards.</p>
+      <p>He holds a master’s degree in jazz performance from New York University, where he studied with Drew Gress, Martin Wind, Dezron Douglas, Chris Potter, Rich Perry, Gregg August and Lenny White.</p>
+      <p>Also an educator, Liao has taught at New York University as an adjunct bass instructor. He currently teaches piano, guitar and music theory at Queens Music School in Rego Park, New York.</p>
+      <p>Liao is currently working on his first studio album of original music as a leader, planned for release in early 2027.</p>
+    </div>
+  </main>
+
+  <footer class="texture"><small>© 2026 Alvin Liao</small> <small>Photo: TCL Photography</small></footer>
+  </div>
+</body>
+</html>

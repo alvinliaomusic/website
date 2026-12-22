@@ -1,0 +1,416 @@
+/* This file controls how the page LOOKS. */
+
+/* The site's colors. Change one here and it changes everywhere. */
+:root {
+  --ink: #4a4430;       /* the dark text */
+  --green: #223f31;     /* the bottom strip and the page headings */
+  --gold: #b8893b;      /* the thin lines */
+  --gold-light: #d9ae62;   /* gold words on the photo, brighter so they are readable */
+  --pink: #ffc4bd;      /* the song that is playing */
+  --paper: #f2e9d6;     /* the page background and the light lettering */
+  --edge: clamp(1.25rem, 5vw, 5rem);   /* space at the sides of the page */
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font: 400 1.0625rem/1.55 "Roboto Flex", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+a { color: inherit; }
+ul { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* ---------- Top of the page ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  --hero: 100svh;          /* how tall the photo area is */
+  min-height: var(--hero);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 var(--edge);
+  color: var(--paper);
+  background: #1d1a17;
+}
+.photo {                   /* always covers the hero, whatever the screen shape */
+  --width: max(100vw, var(--hero) * 1.5);
+  position: absolute;
+  z-index: -2;
+  top: max(var(--hero) - var(--width) / 1.5, var(--width) * var(--lift, 0));
+  left: calc((100% - var(--width)) * var(--focus, .5));
+  width: var(--width);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+.shade {                   /* darkens the top and bottom so the words are readable */
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(20 18 15 / .65), transparent 22%, transparent 45%, rgb(20 18 15 / .85));
+}
+.home { background: #1d1a17; }
+.home nav { position: relative; z-index: 1; }     /* keeps the menu clickable on top of the big link */
+.enter { position: absolute; inset: 0; }                /* the whole home page is one big link to About */
+.enter:focus-visible { outline-offset: -10px; }
+.page { background: var(--paper); }     /* everything below the photo */
+nav {
+  display: flex;
+  align-self: flex-end;    /* on the right on the home page */
+  gap: clamp(1rem, 3vw, 2.25rem);
+  padding: 1rem 0;
+}
+nav a { position: relative; text-decoration: none; padding: .6rem 0; }
+nav a::after {             /* the gold line that slides in under a menu tab */
+  content: "";
+  position: absolute;
+  inset: auto 0 .4rem;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease-out;
+}
+nav a:hover::after, nav a:focus-visible::after, nav [aria-current]::after { transform: none; }
+.title {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 2rem;
+}
+.title { font-family: "Outfit", "Roboto Flex", sans-serif; }     /* the font of his name and the gold line */
+.title h1 {
+  justify-self: start;
+  font-size: clamp(3.5rem, 11vw, 12rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+.title p { justify-self: start; color: var(--gold-light); font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.35; }
+.home .title p { font-size: clamp(1.45rem, 2.9vw, 3.25rem); line-height: 1.25; }     /* bigger on the home page */
+
+/* ---------- Home page sections ---------- */
+section { padding: clamp(4rem, 8vw, 7.5rem) var(--edge); }
+#music { padding-block: clamp(3rem, 6vw, 5.5rem); }
+#music h2 { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+
+/* The blurred green texture, used behind the music player */
+.texture { color: var(--paper); background: var(--green) url("images/blur.jpg") center / cover; }
+
+/* The Music, Dates and Contact headings */
+#music h2, .inner h1 { font-size: clamp(2.25rem, 4vw, 3.75rem); font-weight: 500; line-height: 1; letter-spacing: -.025em; }
+
+/* The bio flows into two columns of about the same length */
+.bio { columns: 2; column-gap: clamp(2rem, 6vw, 6rem); font-size: 1.25rem; line-height: 1.6; }
+.bio p + p { margin-top: 1em; }
+.bio p:first-child { font-size: 1.375rem; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; }
+
+/* ---------- Music player ---------- */
+.tracks { list-style: none; padding: 0; }
+.tracks li { border-top: 1px solid rgb(242 233 214 / .5); }
+.tracks li:last-child { border-bottom: 1px solid rgb(242 233 214 / .5); }
+.track {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: center;
+  gap: .9rem;
+  width: 100%;
+  padding: 1rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.375rem;
+  letter-spacing: -.01em;
+  text-align: left;
+  cursor: pointer;
+}
+.track svg { display: block; width: 1.75rem; fill: currentColor; }
+.icon-pause, .playing .icon-play { display: none; }
+.playing .icon-pause { display: inline; }
+.time { font-size: 1rem; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.track:hover, .active .track, .active .time { color: var(--pink); }
+.active .track-title { font-weight: 600; }
+.tracks li { position: relative; }
+.seek {                    /* sits to the right of the playing song's title */
+  position: absolute;
+  top: 50%;
+  left: 38%;
+  width: calc(62% - 8.5rem);
+  height: 1.5rem;
+  margin: 0;
+  transform: translateY(-50%);
+  accent-color: var(--pink);
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding: 2rem var(--edge); }
+small { font-size: .9375rem; }
+
+/* ---------- About, Dates and Contact pages ---------- */
+.inner { min-height: calc(100svh + var(--keep, 0px)); display: flex; flex-direction: column; }
+.short { --hero: clamp(20rem, 50svh, 34rem); }      /* the shorter photo on About, Dates and Contact */
+.short .shade {            /* extra dark behind the menu, so the bright lamp doesn't hide the words */
+  background:
+    radial-gradient(34rem 7rem at 12rem 1rem, rgb(20 18 15 / .85) 35%, transparent),
+    linear-gradient(rgb(20 18 15 / .65), transparent 22%, transparent 45%, rgb(20 18 15 / .85));
+}
+.short nav { align-self: flex-start; }                   /* the menu sits on the left on the other pages */
+.short .title { padding-bottom: 1.5rem; text-align: right; }
+.short .name, .short .title p { justify-self: end; }     /* the name and line sit on the right here */
+/* The photo is narrower than the screen here, and fades into dark space on both sides */
+.short { --photo: max(58vw, var(--hero) * 1.6); --focus: .36; }       /* width of the photo, and how far left it sits (0 = all the way) */
+.short .photo {
+  --width: var(--photo);
+  --sides: linear-gradient(to right, transparent, rgb(0 0 0 / .12) 6%, rgb(0 0 0 / .5) 14%, rgb(0 0 0 / .88) 22%, #000 28%, #000 62%, rgb(0 0 0 / .88) 70%, rgb(0 0 0 / .5) 81%, rgb(0 0 0 / .12) 93%, transparent);
+  mask-image: var(--sides);
+}
+
+/* As you scroll, the photo area shrinks until it ends just under his chin, then stays.
+   The name and the gold line settle at the bottom (on phones and upright tablets the line slides out of sight), and the photo drifts up and zooms out a tiny bit.
+   In browsers that can't do this yet, the photo area simply scrolls away. */
+.short .title { text-shadow: 0 0 1.25rem rgb(20 18 15 / .7), 0 0 .25rem rgb(20 18 15 / .5); }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 501px) {
+    .short {
+      --line: calc(clamp(1.15rem, 1.6vw, 1.5rem) * 1.35 * var(--lines, 1));             /* height of the line under the name */
+      --shrink: calc(var(--hero) - var(--space, 0px) - var(--photo) * .257 - 1.25rem);                      /* how much shorter it gets */
+      --settle: calc(-1 * var(--shrink));                                                /* how far the name and line move up */
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      overflow: clip;           /* keeps the photo inside, even when the page is too short to scroll */
+      clip-path: inset(0);
+    }
+    .short, .short .photo, .short .name, .short .title p {
+      animation: shorter linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px var(--shrink);
+    }
+    .short .photo { transform-origin: 37% 12%; animation-name: drift; }
+    .short .title p { animation-name: name-down; }
+    .short .name { animation-name: name-down; }
+  }
+}
+/* While the page changes, everything is held still at the size it had (--size: 0 = full, 1 = small, set by switch.js) */
+.changing .short, .changing .short * { animation: none !important; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 501px) {
+    .changing .short { clip-path: inset(0 0 calc(var(--shrink) * var(--size, 0))); }
+    .changing .short .photo {
+      translate: 0 calc(-1 * min(var(--drift, 2rem), var(--shrink) * .35) * var(--size, 0));
+      scale: calc(1 - .06 * var(--size, 0));
+    }
+    .changing .short .title p { transform: translateY(calc(var(--settle) * var(--size, 0))); }
+    .changing .short .name { transform: translateY(calc(var(--settle) * var(--size, 0))); }
+  }
+}
+@media (max-width: 800px) { .short { --settle: calc(var(--line) + 1.5rem - var(--shrink)); } }     /* phones and upright tablets: the line slides out, or it would touch his chin */
+@media (max-width: 500px) { .short { --lines: 2; --drift: 1rem; } }
+@keyframes shorter { from { clip-path: inset(0); } to { clip-path: inset(0 0 var(--shrink)); } }
+@keyframes drift { to {
+  translate: 0 calc(-1 * min(var(--drift, 2rem), var(--shrink) * .35));      /* bigger number = more movement */
+  scale: .94;                                                                /* smaller number = zooms out more */
+} }
+@keyframes name-down {
+  to { transform: translateY(var(--settle)); }
+}
+.name {
+  justify-self: start;
+  font-size: clamp(2.75rem, 6.5vw, 6.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.025em;
+  text-decoration: none;
+}
+.inner .page { flex: 1; display: flex; flex-direction: column; }
+.inner main { flex: 1; padding: clamp(2.5rem, 5vw, 4.5rem) var(--edge) clamp(3.5rem, 7vw, 6rem); }
+.inner h1 { color: var(--green); margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+.inner h1::after {         /* the short gold bar under the heading */
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: .9rem;
+  background: var(--gold);
+  transform-origin: left;
+  animation: draw .7s .4s ease-out backwards;
+}
+@keyframes draw { from { transform: scaleX(0); } }     /* gold lines draw from left to right */
+/* The bottom strip on About, Dates and Contact */
+.inner footer { color: var(--paper); background: var(--green); }
+
+.show { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 1rem 2rem; }
+.show:not([hidden]) ~ .show { position: relative; margin-top: 2.25rem; padding-top: 2.25rem; }
+.show:not([hidden]) ~ .show::before {      /* the line between shows */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left;
+  animation: draw 1.1s .6s ease-out backwards;
+}
+.when, .show h2 { font-size: clamp(1.3rem, 1.9vw, 1.75rem); line-height: 1.3; font-weight: 400; letter-spacing: -.015em; }
+.show h2 { font-weight: 600; letter-spacing: -.003em; }
+.show h2 + p { font-size: 1.25rem; }
+.band { line-height: 1.5; }
+.no-shows { font-size: 1.4rem; }
+
+/* Past dates: click to open */
+.past { margin-top: clamp(3.5rem, 6vw, 5rem); }
+.past summary { display: inline-flex; align-items: center; gap: .75rem; padding: .5rem 0; cursor: pointer; list-style: none; }
+.past summary::-webkit-details-marker { display: none; }
+.past summary h2 { font-size: clamp(1.5rem, 2.4vw, 2.25rem); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
+.past summary::after {     /* the gold arrow, which turns when open */
+  content: "";
+  width: .6rem;
+  height: .6rem;
+  margin-top: -.2rem;
+  border: solid var(--gold);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform .3s ease-out;
+}
+.past[open] summary::after { margin-top: .35rem; transform: rotate(-135deg); }
+.past .shows { margin-top: 1.75rem; }
+
+/* Media page */
+.album { margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+.album, .videos h2 { font-size: 1.375rem; font-weight: 600; line-height: 1.3; letter-spacing: -.003em; }
+.videos {                  /* each wide video has its own row, the YouTube Shorts ("tall") share one */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.25rem, 4.5vw, 3.75rem) clamp(1.25rem, 4vw, 3rem);
+  max-width: 45rem;
+}
+.videos li { display: grid; align-content: start; gap: 1rem; min-width: 0; grid-column: 1 / -1; }
+.videos .tall { grid-column: auto; }
+.videos h2 { text-wrap: balance; }           /* no lonely last word */
+.tall .video, .tall .player { aspect-ratio: 9 / 16; }
+.video, .player { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 0; background: #1d1a17; }
+.video img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease-out; }
+.video svg { position: absolute; inset: 0; width: clamp(3rem, 5vw, 4.5rem); margin: auto; transition: transform .3s ease-out; }
+.video circle { fill: rgb(20 18 15 / .72); stroke: var(--gold-light); stroke-width: 1.5; }
+.video path { fill: var(--paper); }
+.video:hover img { transform: scale(1.025); }
+.video:hover svg { transform: scale(1.1); }
+.more { margin-top: clamp(2.5rem, 4vw, 3.5rem); font-size: 1.25rem; }
+.more a { text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+
+.email {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+  letter-spacing: -.015em;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .25em;
+}
+.email:hover { text-decoration-thickness: 3px; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 700px) {
+  .hero { --focus: .38; }
+  .short { --hero: 21rem; --photo: calc(var(--hero) * 1.5); --focus: .75; }
+  .title { padding-bottom: 1.5rem; }
+  .title p { text-wrap: balance; }
+  .title h1 { font-size: 18vw; }
+  .bio { columns: auto; }
+  .seek { position: static; display: block; width: calc(100% - 2.65rem); margin: -.35rem 0 .9rem 2.65rem; transform: none; }
+  .show { grid-template-columns: minmax(0, 1fr); }
+  nav { gap: clamp(.6rem, 4vw, 1.25rem); }
+}
+
+/* On narrow screens the menu reaches over his head. There the photo starts a bit lower,
+   with dark space above it that it fades into. The more the menu would cover him, the bigger the space.
+   (.055 is where his hair starts in the photo.) */
+@media (max-width: 700px) {
+  .home .photo {
+    --space: max(0px, 5.5rem - var(--width) * .055);
+    margin-top: var(--space);
+    mask-image: linear-gradient(transparent, #000 calc(var(--space) * 1.8));
+  }
+}
+/* The same on the other pages. The menu is on the left there, so it reaches him on wider windows too.
+   The space shrinks away as the window gets wide enough for the menu to miss him. */
+@media (max-width: 1410px) {
+  .short { --space: max(0px, min(5rem - var(--photo) * .055, (1410px - 100vw) * .6)); }
+  .short .photo {
+    margin-top: var(--space);
+    mask-image: linear-gradient(transparent, #000 calc(var(--space) * 1.6)), var(--sides);
+    mask-composite: intersect;
+  }
+}
+@media (min-width: 501px) and (max-width: 1410px) { .short { --drift: calc(2rem - var(--space) * .4); } }     /* so he doesn't drift back up under the menu */
+
+/* ---------- Smooth change between pages ----------
+   The photo, name and menu glide to their new size and place. Everything else fades.
+   Older browsers simply switch pages as usual. */
+:root { --move: .6s; }     /* how long the change takes */
+.photo { view-transition-name: hero-photo; }
+.shade { view-transition-name: hero-shade; }
+.page { view-transition-name: page; }
+.page main { view-transition-name: words; }
+.title h1, .name { view-transition-name: hero-name; }
+.title p { view-transition-name: hero-role; }
+.hero nav { view-transition-name: menu; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+  animation-duration: var(--move);
+  animation-timing-function: cubic-bezier(.65, 0, .2, 1);
+}
+::view-transition { background: #1d1a17; }
+::view-transition-old(root), ::view-transition-new(root) { display: none; }
+/* The sides of the photo fade in and out, so no hard edges show while it changes size */
+@property --side { syntax: "<number>"; inherits: false; initial-value: 1; }
+::view-transition-old(hero-photo), ::view-transition-new(hero-photo) {
+  mix-blend-mode: plus-lighter;
+  mask-image: linear-gradient(to right, rgb(0 0 0 / var(--side)), #000 28%, #000 62%, rgb(0 0 0 / var(--side)));
+}
+::view-transition-old(hero-photo) { animation-name: photo-out; }
+::view-transition-new(hero-photo) { animation-name: photo-in; }
+:root:has(.inner):not(.tabs)::view-transition-old(hero-photo) { animation-name: photo-out, sides-close; }
+:root:has(.home)::view-transition-new(hero-photo) { animation-name: photo-in, sides-open; }
+@keyframes photo-out { to { opacity: 0; } }
+@keyframes photo-in { from { opacity: 0; } }
+@keyframes sides-close { 30%, to { --side: 0; } }
+@keyframes sides-open { from, 60% { --side: 0; } }
+/* Between About, Media, Dates and Contact the photo area doesn't change at all, so nothing in it fades:
+   the picture already on screen simply stays until the new page is ready */
+.still::view-transition-old(hero-photo), .still::view-transition-old(hero-shade),
+.still::view-transition-old(hero-name), .still::view-transition-old(hero-role) { animation: none; opacity: 1; mask-image: none; mix-blend-mode: normal; }
+.still::view-transition-new(hero-photo), .still::view-transition-new(hero-shade),
+.still::view-transition-new(hero-name), .still::view-transition-new(hero-role) { display: none; }
+::view-transition-group(page) { z-index: 1; }
+::view-transition-group(words) { z-index: 2; }
+::view-transition-old(hero-shade), ::view-transition-new(hero-shade) { height: 100%; }
+
+/* The old words fade out first, then the new ones fade in */
+::view-transition-old(words) { animation-name: words-out; }
+::view-transition-new(words) { animation-name: words-in; }
+@keyframes words-out { 35%, to { opacity: 0; } }
+@keyframes words-in { from, 35% { opacity: 0; } }
+
+/* The home page is only the photo, so the other pages slide up from below it, and back down */
+:root { --drop: calc(100svh - clamp(20rem, 50svh, 34rem)); }
+@media (max-width: 700px) { :root { --drop: calc(100svh - 21rem); } }
+::view-transition-new(page):only-child { animation-name: page-up; }
+::view-transition-old(page):only-child { animation-name: page-down; }
+::view-transition-new(words):only-child { animation-name: words-in, page-up; }
+::view-transition-old(words):only-child { animation-name: words-out, page-down; }
+@keyframes page-up { from { transform: translateY(var(--drop)); } }
+@keyframes page-down { to { transform: translateY(var(--drop)); } }
+
+/* For visitors who ask their device for less movement */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+[hidden] { display: none !important; }

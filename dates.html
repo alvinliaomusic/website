@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- This is the DATES page. -->
+<head>
+  <meta charset="utf-8">
+  <style>@view-transition { navigation: auto; }</style>  <!-- turns on the smooth change between pages -->
+  <script src="switch.js"></script>  <!-- keeps the change between pages smooth -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dates | Alvin Liao</title>
+  <meta name="description" content="Upcoming shows with bassist Alvin Liao.">
+  <meta name="theme-color" content="#223f31">
+  <link rel="canonical" href="https://alvinliaomusic.com/dates.html">
+  <!-- What shows when someone texts or posts the link -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alvinliaomusic.com/dates.html">
+  <meta property="og:title" content="Dates | Alvin Liao">
+  <meta property="og:description" content="Upcoming shows with bassist Alvin Liao.">
+  <meta property="og:image" content="https://alvinliaomusic.com/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@400..600&family=Outfit:wght@400..600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="inner">
+
+  <header class="hero short">
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="media.html">Media</a>
+      <a href="dates.html" aria-current="page">Dates</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <img class="photo" decoding="sync" src="images/alvin.jpg" width="2000" height="1333" alt="Alvin Liao with an upright bass on a dim bandstand, looking off to one side">
+    <div class="shade"></div>
+    <div class="title">
+      <a class="name" href="index.html">Alvin Liao</a>
+      <p>Bassist, composer and bandleader in New York City</p>
+    </div>
+  </header>
+
+  <div class="page">
+  <main>
+    <h1>Dates</h1>
+    <div class="content">
+
+    <!-- To add a show, copy everything from <li class="show" to its </li>, paste it below, and change it.
+         data-date is year-month-day. The day after, the show moves into "Past dates" by itself.
+         If the band isn't set yet, leave out everything from <ul class="band" to its </ul>. -->
+    <ul class="shows">
+      <li class="show" data-date="2026-12-23">
+        <p class="when">December 23<br>9:00 PM</p>
+        <div>
+          <h2>Alvin Liao Quintet</h2>
+          <p>Fiction Bar/Cafe</p>
+          <p>Brooklyn, NY</p>
+        </div>
+        <ul class="band" aria-label="With">
+          <li>Anthony Bolden</li>
+          <li>Caleb Pitman</li>
+          <li>Kevin Du</li>
+          <li>Jacob Smith</li>
+        </ul>
+      </li>
+      <li class="show" data-date="2027-02-13">
+        <p class="when">February 13</p>
+        <div>
+          <h2>Sonia Baturina</h2>
+          <p>Purgatory</p>
+          <p>Brooklyn, NY</p>
+        </div>
+        <ul class="band" aria-label="With">
+          <li>Sonia Baturina</li>
+          <li>Miles Tanner</li>
+          <li>Ezra Beber</li>
+        </ul>
+      </li>
+      <li class="show" data-date="2027-02-16">
+        <p class="when">February 16<br>9:30 PM</p>
+        <div>
+          <h2>Sonia Baturina</h2>
+          <p>Pete’s Candy Store</p>
+          <p>Brooklyn, NY</p>
+        </div>
+        <ul class="band" aria-label="With">
+          <li>Sonia Baturina</li>
+          <li>Miles Tanner</li>
+          <li>Ezra Beber</li>
+        </ul>
+      </li>
+      <li class="show" data-date="2027-02-18">
+        <p class="when">February 18<br>8:00 PM</p>
+        <div>
+          <h2>Nikola Spasojevic</h2>
+          <p>Five Spot Jazz</p>
+          <p>New York, NY</p>
+        </div>
+      </li>
+      <li class="show" data-date="2027-02-21">
+        <p class="when">February 21<br>9:30 PM</p>
+        <div>
+          <h2>Sonia Baturina</h2>
+          <p>Pete’s Candy Store</p>
+          <p>Brooklyn, NY</p>
+        </div>
+        <ul class="band" aria-label="With">
+          <li>Sonia Baturina</li>
+          <li>Miles Tanner</li>
+          <li>Ezra Beber</li>
+        </ul>
+      </li>
+      <li class="show" data-date="2027-02-25">
+        <p class="when">February 25<br>8:00 PM</p>
+        <div>
+          <h2>Alvin Liao Quintet</h2>
+          <p>Five Spot Jazz</p>
+          <p>New York, NY</p>
+        </div>
+        <ul class="band" aria-label="With">
+          <li>Anthony Bolden</li>
+          <li>Caleb Pitman</li>
+          <li>Kevin Du</li>
+          <li>Anton Kot</li>
+        </ul>
+      </li>
+
+      <!-- Past shows -->
+      <li class="show" data-date="2026-12-05">
+        <p class="when">December 5</p>
+        <div>
+          <h2>Tim Lin Quartet</h2>
+          <p>The Red Pavilion</p>
+          <p>Brooklyn, NY</p>
+        </div>
+        <ul class="band" aria-label="With">
+          <li>Tim Lin</li>
+          <li>Sungtaek Choo</li>
+          <li>Anwar Marshall</li>
+        </ul>
+      </li>
+      <li class="show" data-date="2026-11-02">
+        <p class="when">November 2</p>
+        <div>
+          <h2>Anthony Bolden Trio</h2>
+          <p>Arthur’s Tavern</p>
+          <p>New York, NY</p>
+        </div>
+        <ul class="band" aria-label="With">
+          <li>Anthony Bolden</li>
+          <li>Anton Kot</li>
+        </ul>
+      </li>
+      <li class="show" data-date="2026-10-12">
+        <p class="when">October 12</p>
+        <div>
+          <h2>Anthony Bolden Trio</h2>
+          <p>Arthur’s Tavern</p>
+          <p>New York, NY</p>
+        </div>
+        <ul class="band" aria-label="With">
+          <li>Anthony Bolden</li>
+          <li>Andy Stone</li>
+        </ul>
+      </li>
+      <li class="show" data-date="2026-07-08">
+        <p class="when">July 8</p>
+        <div>
+          <h2>Tim Lin Quartet</h2>
+          <p>Cafe Ornithology</p>
+          <p>Brooklyn, NY</p>
+        </div>
+        <ul class="band" aria-label="With">
+          <li>Tim Lin</li>
+          <li>Jeb Patton</li>
+          <li>Jacob Smith</li>
+        </ul>
+      </li>
+      <li class="show" data-date="2026-06-14">
+        <p class="when">June 14</p>
+        <div>
+          <h2>Tim Lin Quartet</h2>
+          <p>Five Spot Jazz</p>
+          <p>New York, NY</p>
+        </div>
+        <ul class="band" aria-label="With">
+          <li>Tim Lin</li>
+          <li>Sungtaek Choo</li>
+          <li>Billy Drummond</li>
+        </ul>
+      </li>
+    </ul>
+    <p class="no-shows" hidden>New dates coming soon.</p>
+
+    <!-- Opens when clicked. It fills itself with the shows above that are over. -->
+    <details class="past" hidden>
+      <summary><h2>Past dates</h2></summary>
+      <ul class="shows"></ul>
+    </details>
+    </div>
+  </main>
+
+  <footer class="texture"><small>© 2026 Alvin Liao</small> <small>Photo: TCL Photography</small></footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
