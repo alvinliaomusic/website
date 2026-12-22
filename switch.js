@@ -41,8 +41,8 @@
     if (size && px && !back) hold(size, size * px + past);
     else root.style.setProperty("--size", px ? Math.min(1, Math.max(0, scrollY / px)) : 0);
     root.classList.toggle("changing", !!e.viewTransition);
-    root.classList.toggle("tabs", tabs);
-    root.classList.toggle("still", tabs && !back);     // the photo area looks the same on both, so it isn't faded
+    root.classList.toggle("tabs", tabs && !!e.viewTransition);
+    root.classList.toggle("still", tabs && !back && !!e.viewTransition);     // the photo area looks the same on both, so it isn't faded
     e.viewTransition?.finished.finally(() => root.classList.remove("changing", "tabs", "still"));
   });
 })();

@@ -410,6 +410,15 @@ small { font-size: .9375rem; }
 @keyframes page-up { from { transform: translateY(var(--drop)); } }
 @keyframes page-down { to { transform: translateY(var(--drop)); } }
 
+/* The backup animation between Home and the other pages (glide.js) */
+.gliding { overflow-x: clip; }
+.gliding body { background: #1d1a17; }
+.gliding .short { animation: none !important; overflow: visible; clip-path: none; }
+.gliding .short .photo, .gliding .short .name, .gliding .short .title p { animation: none; }
+.gliding .page { position: relative; z-index: 2; }
+@media (min-width: 701px) { .gliding .home .photo { mask-image: linear-gradient(to right, rgb(0 0 0 / var(--side)), #000 28%, #000 62%, rgb(0 0 0 / var(--side))); animation: sides-open var(--move) both; } }
+.sheet { position: fixed; inset: 0; z-index: 2; background: var(--paper); pointer-events: none; }
+
 /* For visitors who ask their device for less movement */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
