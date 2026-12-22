@@ -154,7 +154,7 @@ small { font-size: .9375rem; }
 
 /* ---------- About, Dates and Contact pages ---------- */
 .inner { min-height: calc(100svh + var(--keep, 0px)); display: flex; flex-direction: column; }
-.short { --hero: clamp(20rem, 50svh, 34rem); }      /* the shorter photo on About, Dates and Contact */
+.stage, .short { --hero: clamp(20rem, 50svh, 34rem); }      /* the shorter photo on About, Dates and Contact */
 .short .shade {            /* extra dark behind the menu, so the bright lamp doesn't hide the words */
   background:
     radial-gradient(34rem 7rem at 12rem 1rem, rgb(20 18 15 / .85) 35%, transparent),
@@ -164,22 +164,26 @@ small { font-size: .9375rem; }
 .short .title { padding-bottom: 1.5rem; text-align: right; }
 .short .name, .short .title p { justify-self: end; }     /* the name and line sit on the right here */
 /* The photo is narrower than the screen here, and fades into dark space on both sides */
-.short { --photo: max(58vw, var(--hero) * 1.6); --focus: .36; }       /* width of the photo, and how far left it sits (0 = all the way) */
+.stage, .short { --photo: max(58vw, var(--hero) * 1.6); --focus: .36; }       /* width of the photo, and how far left it sits (0 = all the way) */
 .short .photo {
   --width: var(--photo);
   --sides: linear-gradient(to right, transparent, rgb(0 0 0 / .12) 6%, rgb(0 0 0 / .5) 14%, rgb(0 0 0 / .88) 22%, #000 28%, #000 62%, rgb(0 0 0 / .88) 70%, rgb(0 0 0 / .5) 81%, rgb(0 0 0 / .12) 93%, transparent);
   mask-image: var(--sides);
 }
 
-/* As you scroll, the photo area shrinks until it ends just under his chin, then stays.
-   The name and the gold line settle at the bottom (on phones and upright tablets the line slides out of sight), and the photo drifts up and zooms out a tiny bit.
+/* As you scroll, the photo area shrinks until it ends just under his chin, then scrolls away with the page.
+   The name and the gold line settle at the bottom, and the photo drifts up and zooms out a tiny bit.
    In browsers that can't do this yet, the photo area simply scrolls away. */
 .short .title { text-shadow: 0 0 1.25rem rgb(20 18 15 / .7), 0 0 .25rem rgb(20 18 15 / .5); }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) and (min-height: 501px) {
-    .short {
-      --line: calc(clamp(1.15rem, 1.6vw, 1.5rem) * 1.35 * var(--lines, 1));             /* height of the line under the name */
+    .stage, .short {
       --shrink: calc(var(--hero) - var(--space, 0px) - var(--photo) * .257 - 1.25rem);                      /* how much shorter it gets */
+    }
+    /* The photo area stays put while it gets smaller. This space is how long it stays; then it scrolls away with the page. */
+    .stage { flex: none; margin-bottom: calc(-1 * var(--shrink)); }
+    .stage::after { content: ""; display: block; height: var(--shrink); }
+    .short {
       --settle: calc(-1 * var(--shrink));                                                /* how far the name and line move up */
       position: sticky;
       top: 0;
@@ -210,8 +214,8 @@ small { font-size: .9375rem; }
     .changing .short .name { transform: translateY(calc(var(--settle) * var(--size, 0))); }
   }
 }
-@media (max-width: 800px) { .short { --settle: calc(var(--line) + 1.5rem - var(--shrink)); } }     /* phones and upright tablets: the line slides out, or it would touch his chin */
-@media (max-width: 500px) { .short { --lines: 2; --drift: 1rem; } }
+@media (max-width: 800px) { .short .title p { max-width: 17.5rem; text-wrap: balance; } }     /* two short lines, so it stays off his chin */
+@media (max-width: 500px) { .short { --drift: 1rem; } }
 @keyframes shorter { from { clip-path: inset(0); } to { clip-path: inset(0 0 var(--shrink)); } }
 @keyframes drift { to {
   translate: 0 calc(-1 * min(var(--drift, 2rem), var(--shrink) * .35));      /* bigger number = more movement */
@@ -317,7 +321,7 @@ small { font-size: .9375rem; }
 /* ---------- Phones ---------- */
 @media (max-width: 700px) {
   .hero { --focus: .38; }
-  .short { --hero: 21rem; --photo: calc(var(--hero) * 1.5); --focus: .75; }
+  .stage, .short { --hero: 21rem; --photo: calc(var(--hero) * 1.5); --focus: .75; }
   .title { padding-bottom: 1.5rem; }
   .title p { text-wrap: balance; }
   .title h1 { font-size: 18vw; }
@@ -340,7 +344,7 @@ small { font-size: .9375rem; }
 /* The same on the other pages. The menu is on the left there, so it reaches him on wider windows too.
    The space shrinks away as the window gets wide enough for the menu to miss him. */
 @media (max-width: 1410px) {
-  .short { --space: max(0px, min(5rem - var(--photo) * .055, (1410px - 100vw) * .6)); }
+  .stage, .short { --space: max(0px, min(5rem - var(--photo) * .055, (1410px - 100vw) * .6)); }
   .short .photo {
     margin-top: var(--space);
     mask-image: linear-gradient(transparent, #000 calc(var(--space) * 1.6)), var(--sides);
